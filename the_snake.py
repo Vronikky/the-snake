@@ -177,11 +177,14 @@ def main():
         if head_position == apple.position:
             snake.length += 1
             apple.randomize_position(snake)
-        if (head_position[0] < 0 
-            or head_position[0] >= SCREEN_WIDTH 
-            or head_position[1] < 0 
-            or head_position[1] >= SCREEN_HEIGHT 
-            or head_position in snake.positions[1:]):
+        out_of_bounds = (
+            head_position[0] < 0
+            or head_position[0] >= SCREEN_WIDTH
+            or head_position[1] < 0
+            or head_position[1] >= SCREEN_HEIGHT
+            )
+        hit_itself = head_position in snake.positions[1:]
+        if out_of_bounds or hit_itself:
             snake.reset()
             apple.randomize_position(snake)
 

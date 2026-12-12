@@ -1,4 +1,4 @@
-from random import choice, randint
+from random import randint
 
 import pygame
 
@@ -29,6 +29,8 @@ SNAKE_COLOR = (0, 255, 0)
 # Скорость движения змейки:
 SPEED = 20
 
+pygame.init()
+
 # Настройка игрового окна:
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), 0, 32)
 
@@ -52,17 +54,15 @@ class Apple(GameObject):
     def __init__(self):
         super().__init__()
         self.body_color = APPLE_COLOR
+        self.randomize_position()
 
-    def randomize_position(self, snake):
-        max_attemps = 1000
-        attemps = 0
-        while self.position in snake.positions and attemps < max_attemps:
-            x = randint(0, SCREEN_WIDTH // GRID_SIZE - 1) * GRID_SIZE
-            y = randint(0, SCREEN_HEIGHT // GRID_SIZE - 1) * GRID_SIZE
+    def randomize_position(self, snake=None):
+        occupied = snake.positions if snake is not None else []
+        while self.position in occupied:
+            x = randint(0, GRID_WIDTH - 1) * GRID_SIZE
+            y = randint(0, GRID_HEIGHT - 1) * GRID_SIZE
             self.position = (x, y)
-            attemps += 1
-        if attemps >= max_attemps: 
-            print("Не удалось разместить яблоко - поле почти полностью занятно!")
+        
 
     def draw(self):
         rect = pygame.Rect(self.position, (GRID_SIZE, GRID_SIZE))
@@ -139,9 +139,6 @@ def handle_keys(game_object):
                 game_object.next_direction = RIGHT
 
 def main():
-    # Инициализация PyGame:
-    pygame.init()
-    # Тут нужно создать экземпляры классов.
     apple = Apple()
     snake = Snake()
     apple.randomize_position(snake)

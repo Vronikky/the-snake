@@ -54,7 +54,8 @@ class GameObject():
 
     def draw(self):
         """Абстрактный метод отрисовки объекта. 
-        Переопределяется в наследниках."""
+        Переопределяется в наследниках.
+        """
         pass
 
 
@@ -176,9 +177,11 @@ def main():
         if head_position == apple.position:
             snake.length += 1
             apple.randomize_position(snake)
-        if (head_position[0] < 0 or head_position[0] >= SCREEN_WIDTH or 
-            head_position[1] < 0 or head_position[1] >= SCREEN_HEIGHT or 
-            head_position in snake.positions[1:]):
+        if (head_position[0] < 0 
+            or head_position[0] >= SCREEN_WIDTH 
+            or head_position[1] < 0 
+            or head_position[1] >= SCREEN_HEIGHT 
+            or head_position in snake.positions[1:]):
             snake.reset()
             apple.randomize_position(snake)
 

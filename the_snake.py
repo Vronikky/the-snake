@@ -53,7 +53,8 @@ class GameObject():
         self.body_color = None
 
     def draw(self):
-        """Абстрактный метод отрисовки объекта. Переопределяется в наследниках."""
+        """Абстрактный метод отрисовки объекта. 
+        Переопределяется в наследниках."""
         pass
 
 
@@ -83,11 +84,12 @@ class Apple(GameObject):
 
 class Snake(GameObject):
     """Змейка."""
+
     def __init__(self):
         """Инициализация змейки в центре экрана движением вправо."""
         super().__init__()
         self.body_color = SNAKE_COLOR
-        self.positions = [(SCREEN_WIDTH // 2 , SCREEN_HEIGHT // 2)]
+        self.positions = [(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)]
         self.direction = RIGHT
         self.next_direction = None
         self.length = 1
@@ -174,7 +176,9 @@ def main():
         if head_position == apple.position:
             snake.length += 1
             apple.randomize_position(snake)
-        if (head_position[0] < 0 or head_position[0] >= SCREEN_WIDTH or head_position[1] < 0 or head_position[1] >= SCREEN_HEIGHT or head_position in snake.positions[1:]):
+        if (head_position[0] < 0 or head_position[0] >= SCREEN_WIDTH or 
+            head_position[1] < 0 or head_position[1] >= SCREEN_HEIGHT or 
+            head_position in snake.positions[1:]):
             snake.reset()
             apple.randomize_position(snake)
 
@@ -184,6 +188,5 @@ def main():
         pygame.display.update()
 
         
-
 if __name__ == '__main__':
     main()

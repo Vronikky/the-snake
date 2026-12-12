@@ -54,10 +54,15 @@ class Apple(GameObject):
         self.body_color = APPLE_COLOR
 
     def randomize_position(self, snake):
-        while self.position in snake.positions:
-            x = (randint(0, SCREEN_WIDTH // GRID_SIZE - 1)) * GRID_SIZE
-            y = (randint(0,SCREEN_HEIGHT // GRID_SIZE - 1)) * GRID_SIZE
+        max_attemps = 1000
+        attemps = 0
+        while self.position in snake.positions and attemps < max_attemps:
+            x = randint(0, SCREEN_WIDTH // GRID_SIZE - 1) * GRID_SIZE
+            y = randint(0, SCREEN_HEIGHT // GRID_SIZE - 1) * GRID_SIZE
             self.position = (x, y)
+            attemps += 1
+        if attemps >= max_attemps: 
+            print("Не удалось разместить яблоко - поле почти полностью занятно!")
 
     def draw(self):
         rect = pygame.Rect(self.position, (GRID_SIZE, GRID_SIZE))
@@ -82,15 +87,8 @@ class Snake(GameObject):
 
     def move(self): 
         head_x, head_y = self.positions[0]
-        if self.direction == UP:
-            new_head = (head_x, head_y - GRID_SIZE)
-        elif self.direction == DOWN:
-            new_head = (head_x, head_y + GRID_SIZE)
-        elif self.direction == LEFT:
-            new_head = (head_x - GRID_SIZE, head_y)
-        elif self.direction == RIGHT:
-            new_head = (head_x + GRID_SIZE, head_y)
-
+        dx, dy = self.direction
+        new_head = (head_x + dx * GRID_SIZE, head_y + dy * GRID_SIZE) 
         self.positions.insert(0, new_head)
         if len(self.positions) > self.length:
             self.last = self.positions.pop()
@@ -146,30 +144,28 @@ def main():
     # Тут нужно создать экземпляры классов.
     apple = Apple()
     snake = Snake()
+    apple.randomize_position(snake)
 
     while True:
         clock.tick(SPEED)
-        apple.draw()
-        snake.draw()
+
         handle_keys(snake)
+        snake.update_direction()
         snake.move()
+        head_position = snake.get_head_position()
         if head_position == apple.position:
             snake.length += 1
             apple.randomize_position(snake)
-        if (head_position[0] < 0 or head_positon[0] >= SCREEN_WIDTH or head_position[1] < 0 or head_position[1] >= SCREEN_HEIGHT or head_position in snake.positions[1:]):
+        if (head_position[0] < 0 or head_position[0] >= SCREEN_WIDTH or head_position[1] < 0 or head_position[1] >= SCREEN_HEIGHT or head_position in snake.positions[1:]):
             snake.reset()
+            apple.randomize_position(snake)
 
+        screen.fill(BOARD_BACKGROUND_COLOR)
+        apple.draw()
+        snake.draw()
         pygame.display.update()
 
-        # Тут опишите основную логику игры.
-        # apple.randomize_position(snake)
-        # max_attemps = 1000
-        # attemps = 0 
-        # while self.position in snake.positions and attemps < max_attemps:
-        #     attemps += 1
-        #     if attemps >= max_attemps:
-        #         print("Не удалось разместить яблоко")
-
+        
 
 if __name__ == '__main__':
     main()

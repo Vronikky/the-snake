@@ -53,7 +53,7 @@ class GameObject():
         self.body_color = None
 
     def draw(self):
-        """Абстрактный метод отрисовки объекта. 
+        """Абстрактный метод отрисовки объекта.
         Переопределяется в наследниках.
         """
         pass
@@ -102,10 +102,10 @@ class Snake(GameObject):
             self.next_direction = None
 
     def move(self):
-        """Обновление позиции змейки.""" 
+        """Обновление позиции змейки."""
         head_x, head_y = self.positions[0]
         dx, dy = self.direction
-        new_head = (head_x + dx * GRID_SIZE, head_y + dy * GRID_SIZE) 
+        new_head = (head_x + dx * GRID_SIZE, head_y + dy * GRID_SIZE)
         self.positions.insert(0, new_head)
         if len(self.positions) > self.length:
             self.last = self.positions.pop()

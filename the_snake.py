@@ -30,7 +30,7 @@ SNAKE_COLOR = (0, 255, 0)
 # Скорость движения змейки:
 SPEED = 20
 
-# Настройка игрового окна  
+# Настройка игрового окна
 pygame.init()
 
 # Настройка игрового окна:
@@ -74,7 +74,6 @@ class Apple(GameObject):
             x = randint(0, GRID_WIDTH - 1) * GRID_SIZE
             y = randint(0, GRID_HEIGHT - 1) * GRID_SIZE
             self.position = (x, y)
-        
 
     def draw(self):
         """Отрисовывает случайную позицию яблока вне змейки."""
@@ -131,9 +130,8 @@ class Snake(GameObject):
 
     def get_head_position(self):
         """Возврат позиции головы змейки."""
-        if self.positions:
-            return self.positions[0]
-        return None
+        return self.positions[0]
+        
 
     def reset(self):
         """Сбрасывает змейку в начальное состояние."""
@@ -141,7 +139,6 @@ class Snake(GameObject):
         self.direction = RIGHT
         self.next_direction = None
         self.length = 1
-
 
 
 def handle_keys(game_object):
@@ -182,7 +179,7 @@ def main():
             or head_position[0] >= SCREEN_WIDTH
             or head_position[1] < 0
             or head_position[1] >= SCREEN_HEIGHT
-            )
+        )
         hit_itself = head_position in snake.positions[1:]
         if out_of_bounds or hit_itself:
             snake.reset()

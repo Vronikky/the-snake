@@ -46,7 +46,7 @@ clock = pygame.time.Clock()
 # Тут опишите все классы игры.
 class GameObject():
     """Базовый класс, от которого наследуются другие."""
-    
+
     def __init__(self):
         """Инициализация позиции в центре экрана и цвет объекта."""
         self.position = ((SCREEN_WIDTH // 2), (SCREEN_HEIGHT // 2))
@@ -131,7 +131,6 @@ class Snake(GameObject):
     def get_head_position(self):
         """Возврат позиции головы змейки."""
         return self.positions[0]
-        
 
     def reset(self):
         """Сбрасывает змейку в начальное состояние."""
@@ -190,6 +189,6 @@ def main():
         snake.draw()
         pygame.display.update()
 
-        
+
 if __name__ == '__main__':
     main()
